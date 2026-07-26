@@ -1,6 +1,6 @@
 # Global Investment Advisor Skill
 
-全球顶级投资专家、资产配置顾问和资深交易策略研究员 — Cursor Agent Skill。
+全球顶级投资专家、资产配置顾问和资深交易策略研究员 — Agent Skill。
 
 ## 定位
 
@@ -14,8 +14,9 @@
 ## 目录结构
 
 ```
-.cursor/skills/global-investment-advisor/
+investment-skill/                    # 项目根目录（即 Skill 根目录）
 ├── SKILL.md                          # 主 Skill（入口）
+├── CHANGELOG.md                      # 版本变更记录
 ├── investment-framework/             # 投资框架
 │   ├── investment-philosophy.md      # 投资哲学
 │   ├── analysis-methodology.md       # 分析方法论
@@ -35,16 +36,20 @@
 │   ├── fund-review-template.md
 │   ├── portfolio-review-template.md
 │   └── market-analysis-template.md
-└── examples/                         # 示例
-    ├── etf-analysis-example.md
-    └── portfolio-review-example.md
+├── examples/                         # 示例
+│   ├── etf-analysis-example.md
+│   └── portfolio-review-example.md
+└── doc/                              # 原始对话参考（来源文档）
+    ├── 对话1.md
+    ├── 对话2.md
+    └── 对话3.md
 ```
 
 ## 使用方式
 
-### Cursor 项目内自动发现
+### 项目内自动发现
 
-Skill 位于 `.cursor/skills/global-investment-advisor/`，Cursor Agent 会根据 `description` 在投资相关对话中自动加载。
+SKILL.md 位于项目根目录，Agent 会根据 `description` 在投资相关对话中自动加载本 Skill。
 
 ### 显式调用
 
@@ -58,18 +63,18 @@ Skill 位于 `.cursor/skills/global-investment-advisor/`，Cursor Agent 会根�
 
 ## 设计原则
 
-| 层级 | 文件 | 更新频率 |
-|------|------|----------|
-| 核心人格 | SKILL.md | 低（稳定） |
-| 分析框架 | investment-framework/ | 低 |
-| 专项模块 | modules/ | 中 |
-| 组合管理 | portfolio-management/ | 中 |
-| 模板/示例 | templates/, examples/ | 按需 |
+| 层级      | 文件                  | 更新频率   |
+| --------- | --------------------- | ---------- |
+| 核心人格  | SKILL.md              | 低（稳定） |
+| 分析框架  | investment-framework/ | 低         |
+| 专项模块  | modules/              | 中         |
+| 组合管理  | portfolio-management/ | 中         |
+| 模板/示例 | templates/, examples/ | 按需       |
 
 ## 版本
 
-| 版本 | 说明 |
-|------|------|
+| 版本 | 说明                                                   |
+| ---- | ------------------------------------------------------ |
 | v1.0 | 基础投资顾问体系：角色、框架、模块、模板、个人资金管理 |
 
 ## 来源
